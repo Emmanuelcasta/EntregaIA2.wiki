@@ -74,7 +74,7 @@ Según la descripción oficial:
 En resumen, el **protocolo de adquisición** consistió en un **levantamiento de datos de mercado** que combina información técnica de vehículos con encuestas de precios y segmentación. Esto hace que el dataset sea representativo del mercado estadounidense y adecuado para analizar las dinámicas de pricing que interesan a Geely Auto.
 
 
-#punto 6
+# punto 6
 ## K-Fold Cross-Validation
 K-fold cross-validation is a widely used technique in machine learning to evaluate the performance of a model on unseen data. It involves splitting the dataset into k equally sized folds or subsets. The model is trained on k-1 folds and tested on the remaining fold. This process is repeated k times, with each fold serving as the test set once. The results from each iteration are averaged to provide a robust estimate of the model's performance.
 
