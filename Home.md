@@ -73,3 +73,30 @@ Según la descripción oficial:
 
 En resumen, el **protocolo de adquisición** consistió en un **levantamiento de datos de mercado** que combina información técnica de vehículos con encuestas de precios y segmentación. Esto hace que el dataset sea representativo del mercado estadounidense y adecuado para analizar las dinámicas de pricing que interesan a Geely Auto.
 
+
+#punto 6
+## K-Fold Cross-Validation
+K-fold cross-validation is a widely used technique in machine learning to evaluate the performance of a model on unseen data. It involves splitting the dataset into k equally sized folds or subsets. The model is trained on k-1 folds and tested on the remaining fold. This process is repeated k times, with each fold serving as the test set once. The results from each iteration are averaged to provide a robust estimate of the model's performance.
+
+## Leave-One-Out Cross-Validation (LOOCV)
+Leave-One-Out Cross-Validation (LOOCV) is a specific type of cross-validation used to evaluate the performance of a machine learning model. It is particularly useful when you have a small dataset or when an accurate estimate of model performance is more important than the computational cost.
+
+# ¿Son aplicables estas estrategias al dataset elegido?
+
+R=/ Ambas metodologías (K-Fold y LOOCV) son totalmente aplicables al dataset elegido. La elección depende de las ventajas y desventajas de cada una.
+
+Dado que el dataset tiene solo 206 filas, el esquema tradicional train/val/test, aunque posible, no es el más adecuado porque al dividir los datos se reduce demasiado el conjunto de entrenamiento y la estimación del rendimiento puede no ser representativa.
+
+En cambio, K-Fold Cross-Validation permite aprovechar mucho mejor los 206 registros, ya que cada muestra participa en entrenamiento y validación en diferentes rondas, ofreciendo una estimación más estable del rendimiento.
+
+Por otro lado, LOOCV lleva esta idea al extremo: entrena con 205 filas y valida con 1, repitiendo 206 veces. De esta manera se maximiza el uso de los datos para entrenar y se obtiene una estimación muy precisa del desempeño promedio, aunque con mayor costo computacional.
+
+
+
+# ¿Qué beneficios tendrían frente al esquema de validación tradicional (train/val/test)?
+
+Train/Val/Test: consiste en dividir los datos en tres subconjuntos fijos: entrenamiento, validación y prueba. Su ventaja principal es que es un método simple y rápido de aplicar. Sin embargo, tiene como desventaja que se utilizan menos datos para entrenar y existe el riesgo de que la partición elegida no sea representativa del conjunto total.
+
+K-Fold Cross-Validation: en este esquema, el dataset se divide en k subconjuntos de tamaño similar. El modelo se entrena k veces, cada vez con k-1 subconjuntos y validando en el restante. Sus beneficios son que se aprovechan más datos para entrenar, se reduce el sesgo causado por una división poco representativa y se obtiene una estimación más estable del rendimiento. La principal desventaja es el mayor costo computacional, ya que hay que entrenar el modelo k veces.
+
+Leave-One-Out Cross-Validation (LOOCV): en esta técnica, cada muestra se utiliza como conjunto de validación una sola vez, entrenando con todas las demás. Su principal beneficio es que aprovecha el máximo posible de datos para entrenar, es especialmente útil con datasets pequeños y proporciona una estimación muy precisa del rendimiento promedio. Como desventaja, es computacionalmente costoso (en tu caso, habría que entrenar 206 veces) y puede presentar alta varianza, porque cada validación se hace con un único ejemplo.
